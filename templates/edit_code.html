@@ -1,0 +1,35 @@
+{% extends "edit_layout.html" %}
+{% block entry_form %}
+
+<form method="post" class="notes-area">
+
+    <div class="form-group">
+        <label>Language</label>
+        <input
+            type="text"
+            name="language"
+            class="input-fields"
+            value="{{ entry.language }}"
+            placeholder="e.g. Python, JavaScript"
+            required
+        >
+    </div>
+
+    <div class="form-group margin-bottom">
+        <label>Code</label>
+        <textarea
+            name="code"
+            class="code-area"
+            rows="10"
+            placeholder="Write or paste your code here..."
+            required
+        >{{ entry.code }}</textarea>
+    </div>
+
+    <button type="submit" class="add-btn save-note-btn">
+        Save Code
+    </button>
+
+</form>
+
+{% endblock %}

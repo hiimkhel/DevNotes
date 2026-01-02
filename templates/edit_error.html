@@ -1,0 +1,31 @@
+{% extends "edit_layout.html" %}
+{% block entry_form %}
+
+<form method="post" class="notes-area">
+        <textarea
+            name="cause"
+            class="input-fields"
+            rows="5"
+            placeholder="Describe what caused the error and possible fixes..."
+            required
+        >{{ entry.cause }}</textarea>
+        <div class="edit-entry-footer">
+            <div class="status-toggle">
+            <label class="checkbox-label">
+                <input
+                    type="checkbox"
+                    name="is_resolved"
+                    {% if entry.is_resolved %}checked{% endif %}
+                >
+                Mark as Resolved
+            </label>
+        </div>
+        <button type="submit" class="add-btn save-note-btn">
+            Save Log
+        </button>
+        </div>
+
+
+</form>
+
+{% endblock %}

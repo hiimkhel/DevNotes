@@ -1,0 +1,41 @@
+{% extends "auth_layout.html" %}
+
+{% block body %}
+    <div class="form-navbar">
+        <div class="menu">
+            <a id="active" href="/register">Signup</a>
+            <a href="/login">Login</a>
+        </div>
+        <div class="close-btn">X</div>
+    </div>
+    <h2 class="form-heading"> Join the DevNotes Community!</h2>
+    <form action="/register" method="post">
+        <input autocomplete="off" autofocus name="username" placeholder="Username" type="text" required>
+        {% if errors.username %}
+            <div class="error-fields">
+                <div class="error-icon"></div>
+                <span class="error-text">{{ errors.username}}</span>
+            </div>
+
+        {% endif %}
+        <input autocomplete="off" name="password" placeholder="Password" type="password" required>
+        {% if errors.password %}
+            <div class="error-fields">
+                <div class="error-icon"></div>
+                <span class="error-text">{{ errors.password}}</span>
+            </div>
+        {% endif %}
+        <input autocomplete="off" name="confirmation" placeholder="Confirm password" type="password" required>
+        {% if errors.confirmation %}
+            <div class="error-fields">
+                <div class="error-icon"></div>
+                <span class="error-text">{{ errors.confirmation}}</span>
+            </div>
+        {% endif %}
+        <div class="form-action">
+            <button class="form-btn"type="submit">Create My Account</button>
+            <p>Already have an account? <a class="auth-link" href="/login">Log in</a> here.</p>
+        </div>
+
+    </form>
+{% endblock %}

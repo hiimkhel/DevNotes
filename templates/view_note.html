@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block body %}
+    <div class="note-page">
+        <div class="note-border">
+             <div class="note-heading">
+                    <div class="heading-box"></div>
+                    <div class="note-title">{{ note.title }}</div>
+                    <div class="heading-box"></div>
+                </div>
+                <form method="post" class="notes-area">
+
+                    <div name="content" placeholder="Write your thoughts here...">
+
+                    <p>{{ note.contents or note.cause or note.code or ""}}</p></div>
+                    {% if note_type == "personal" %}
+                        <a href="{{ url_for('personal_project', project_id=note.project_id) }}" class="add-btn save-note-btn">Return</a>
+                    {% else %}
+                        <a href="{{ url_for('collab_project', project_id=note.project_id) }}" class="add-btn save-note-btn">Return</a>
+                    {% endif %}
+                </form>
+        </div>
+    </div>
+{% endblock %}

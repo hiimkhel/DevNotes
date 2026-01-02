@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block body %}
+<div class="delete-page">
+    <div class="delete-card delete-{{ entry_type }}">
+
+        <h2>Delete {{ entry_type|capitalize }}</h2>
+        <p class="delete-text">
+            Are you sure you want to delete this {{ entry_type }}?
+        </p>
+        <p class="delete-warning">
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-preview">
+            {{ entry.title }}
+        </div>
+
+        <div class="delete-actions">
+            <a href="javascript:history.back()" class="btn-cancel">
+                Cancel
+            </a>
+
+            <form method="POST">
+                <button type="submit" class="btn-delete">
+                    Delete
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

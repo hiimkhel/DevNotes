@@ -1,0 +1,106 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<div class="add-note-page">
+  <div class="add-note-body dev-card">
+
+    <div class="form-header">
+      <h2>Add Project Entry</h2>
+      <p class="muted-text">
+        Documentation, code snippets, and error logs — all in one place.
+      </p>
+    </div>
+
+    <form method="post" action="{{ url_for('add_entry', project_id=project.id) }}" class="entry-form">
+
+      <!-- Entry Type -->
+      <div class="form-group">
+        <label>Entry Type</label>
+        <select name="entry_type" id="entry_type" class="input-fields">
+          <option value="note">📘 Documentation</option>
+          <option value="code">💻 Code Snippet</option>
+          <option value="error">🐞 Error Log</option>
+        </select>
+      </div>
+
+      <!-- Title -->
+      <div class="form-group">
+        <label>Title</label>
+        <input name="title" class="input-fields" placeholder="Short descriptive title">
+      </div>
+
+      <!-- Documentation -->
+      <div class="entry-section" id="note-section">
+        <div class="form-group">
+          <label>Contents</label>
+          <textarea name="contents" rows="6" class="input-fields"
+            placeholder="Write your documentation here..."></textarea>
+        </div>
+      </div>
+
+      <!-- Code Snippet -->
+      <div class="entry-section" id="code-section" style="display:none;">
+        <div class="form-group">
+          <label>Language</label>
+          <input name="language" class="input-fields" placeholder="Python, JavaScript, SQL">
+        </div>
+
+        <div class="form-group">
+          <label>Code</label>
+          <textarea name="code" rows="8" class="code-area"
+            placeholder="Paste your code here..." ></textarea>
+        </div>
+
+      </div>
+
+      <!-- Error Log -->
+      <div class="entry-section" id="error-section" style="display:none;">
+        <div class="form-group">
+          <label>Error Message</label>
+          <textarea name="error_message" rows="3" class="input-fields"
+            placeholder="Exact error message"></textarea>
+        </div>
+
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button type="submit" class="black-btn">Save Entry</button>
+        <a href="{{ url_for('add_entry', project_id=project.id) }}" class="ghost-btn">
+          Cancel
+        </a>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script>
+const selector = document.getElementById("entry_type");
+
+const sections = {
+  note: document.getElementById("note-section"),
+  code: document.getElementById("code-section"),
+  error: document.getElementById("error-section")
+};
+
+function toggleSections(type) {
+  Object.entries(sections).forEach(([key, section]) => {
+    const inputs = section.querySelectorAll("input, textarea");
+    const active = key === type;
+
+    section.style.display = active ? "block" : "none";
+    inputs.forEach(input => input.required = active);
+  });
+}
+
+selector.addEventListener("change", () => {
+  toggleSections(selector.value);
+});
+
+// IMPORTANT: initialize on page load
+toggleSections(selector.value);
+
+</script>
+
+{% endblock %}

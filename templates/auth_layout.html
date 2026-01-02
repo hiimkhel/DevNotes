@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed&family=Anton&family=VT323&display=swap" rel="stylesheet">
+    <title>DevNotes.</title>
+</head>
+<body>
+
+    <main class="body-auth">
+        <div class="nav-bar-auth">
+            <a href="/" class="logo">
+                <img src="../static/logo.png">
+                <h2>DevNotes.</h2>
+            </a>
+        </div>
+        <div class="flex">
+
+            <div class="auth-section">
+                <div class="left-section-auth">
+                    <p class="left-section-auth-heading">Build Better,</p>
+                    <p class="left-section-auth-heading">think clearer</p>
+                    <div class="left-section-body">
+                        <p>With DevNotes, developers can capture ideas, structure </p>
+                        <p>projects, and never lose track of what matters.</p>
+                        <p>Stay organized, collaborate with ease, and keep your </p>
+                        <p>focus where it belongs — on building.</p>
+                    </div>
+                    <button class="cta-btn"><a href="/register">Start Building Smarter</a></button>
+                </div>
+
+                <div class="right-section-auth">
+                    {% block body %}{% endblock %}
+                </div>
+            </div>
+            <div class="sidebar">
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"  href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed&family=Anton&family=VT323&display=swap" rel="stylesheet">
+    <title>DevNotes.</title>
+</head>
+<body>
+
+    <main>
+        <div class="nav-bar-main">
+            <a href="/" class="logo">
+                <img src="{{ url_for('static', filename='logo.png')}}">
+                <h2>DevNotes.</h2>
+             </a>
+            <div class="main-menu">
+                <div class="links">
+                    <a href="/workspace" id="{% if active_page == 'workspace' %}main-active{% endif %}">My Projects</a>
+                    <a href="/collaboration" id="{% if active_page == 'collaboration' %}main-active{% endif %}">Collaboration</a>
+                </div>
+                <a class="add-btn" href="/add-project">+ Add</a>
+
+            </div>
+        </div>
+            {% block body %}
+            {% endblock %}
+
+            <a class="logout-btn" href="/logout">Logout</a>
+    </main>
+
+</body>
+</html>

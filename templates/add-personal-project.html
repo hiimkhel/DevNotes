@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block body %}
+
+    <form action="/add-personal-project" method="post" class="add-project-form">
+        <h2 class="heading form-heading">Add Personal Project</h2>
+        <div class="line-input">
+            <label for="title">Project Title:</label>
+            <input  autocomplete="off" autofocus name="title" type="text" required>
+        </div>
+        <div class="line-input">
+             <label for="description">Project Description:</label>
+             <textarea id="description" class="line-textarea" name="description"required></textarea>
+        </div>
+
+        <button type="submit" class="form-btn add-project-btn">Add Project</button>
+        <span>Return to <a class="auth-link" href="/">Workspace</a></span>
+    </form>
+{% endblock %}

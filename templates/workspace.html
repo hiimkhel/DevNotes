@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block body %}
+<div class="body">
+    <div class="all-projects">
+        {% for project in projects %}
+            <div class="project">
+                <a class="project" href="{{ url_for('personal_project', project_id=project.id) }}">
+                    <img src="../static/project.png">
+                    <p class="project-title">{{ project.title }}</p>
+                    <div class="project-title-full">{{ project.title }}</div>
+                    <p class="project-date">Last updated {{ project.last_updated | timeago}}</p>
+                </a>
+
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

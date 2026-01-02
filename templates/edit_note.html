@@ -1,0 +1,7 @@
+{% extends "edit_layout.html" %}
+{% block entry_form %}
+                <form method="post" class="notes-area">
+                    <textarea name="content" placeholder="Write your thoughts here...">{{ entry.contents or ""}}</textarea>
+                    <button type="submit" class="add-btn save-note-btn">Save Note</button>
+                </form>
+{% endblock %}

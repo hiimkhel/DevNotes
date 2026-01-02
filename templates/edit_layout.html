@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block body %}
+<div class="note-page">
+    <div class="note-border">
+
+        <div class="note-heading">
+            <div class="heading-box"></div>
+            <div class="note-title">{{entry.title}}</div>
+            <div class="heading-box"></div>
+        </div>
+
+        {% block entry_form %}{% endblock %}
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,127 @@
+<!-- This layout.html is made specifically for the searching-note in the project page as to not disrupt the main layout-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"  href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed&family=Anton&family=VT323&display=swap" rel="stylesheet">
+    <title>DevNotes.</title>
+</head>
+<body>
+
+    <main>
+        <div class="nav-bar-main">
+            <a href="/" class="logo">
+                <img src="{{ url_for('static', filename='logo.png')}}">
+                <h2>DevNotes.</h2>
+             </a>
+            <div class="main-menu">
+                <div class="links">
+                    <a href="/workspace" id="{% if active_page == 'workspace' %}main-active{% endif %}">My Projects</a>
+                    <a href="/collaboration" id="{% if active_page == 'collaboration' %}main-active{% endif %}">Collaboration</a>
+                </div>
+                <a class="add-btn" href="/add-project">+ Add</a>
+
+            </div>
+        </div>
+            {% block body %}{% endblock %}
+
+            <a class="logout-btn" href="/logout">Logout</a>
+    </main>
+    <!--JavaScript Functions-->
+    <!-- Live Search of notes function-->
+    <script>
+
+        document.getElementById("note-search").addEventListener("input", function(){
+            let query = this.value;
+            let projectId = "{{ project.id }}";
+
+            // If query is empty, reset by reloading the original page notes
+            if(query === ""){
+                window.location.href = `/workspace/${projectId}`;
+                return;
+            }
+
+            fetch(`/workspace/${projectId}/search-notes?q=${encodeURIComponent(query)}`)
+            .then(response => response.json())
+            .then(data =>{
+                let container = document.getElementById("notes-container");
+                container.innerHTML = "";
+
+                // If no notes found
+                if(data.notes.length === 0){
+                    container.innerHTML = "<h2>No notes found.</h2>";
+                    return;
+                }
+
+                // If code still continue then render notes
+                data.notes.forEach(note =>{
+                    let noteDiv = document.createElement("div");
+                    noteDiv.classList.add("note");
+                    // Display the notes searched
+                    noteDiv.innerHTML = `
+                        <div>
+                            <p class="note-title">${note.title}</p>
+                            <p class="note-content">${note.contents}</p>
+                        </div>
+                        <div class="note-bottom">
+                            <div class="note-timestamp">${note.last_updated}</div>
+                            <div class="note-btns">
+                                <a href="/workspace/${projectId}/${note.id}/view">View</a>
+                                <a href="/workspace/${projectId}/${note.id}/edit">Edit</a>
+                                <a href="/workspace/${projectId}/${note.id}/delete">Delete</a>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(noteDiv);
+                });
+            });
+        });
+
+        // JS script for searching collaborators from users
+        const input = document.getElementById("member-search");
+        const suggestions = document.getElementById("user-suggestions");
+        const userIdField = document.getElementById("selected-user-id");
+        const form = document.getElementById("add-member-form");
+
+        let timeout = null;
+
+        input.addEventListener("input", () => {
+            clearTimeout(timeout);
+
+            const query = input.value.trim();
+            if (query.length < 2) {
+                suggestions.innerHTML = "";
+                suggestions.classList.add("hidden");
+                return;
+            }
+
+            timeout = setTimeout(() => {
+                fetch(`/users/search?q=${encodeURIComponent(query)}`)
+                    .then(res => res.json())
+                    .then(users => {
+                        suggestions.innerHTML = "";
+                        suggestions.classList.remove("hidden");
+
+                        users.forEach(user => {
+                            const div = document.createElement("div");
+                            div.className = "suggestion-item";
+                            div.textContent = user.username;
+
+                            div.onclick = () => {
+                                userIdField.value = user.id;
+                                form.submit();
+                            };
+
+                            suggestions.appendChild(div);
+                        });
+                    });
+            }, 250);
+        });
+    </script>
+
+</body>
+</html>

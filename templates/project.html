@@ -1,0 +1,383 @@
+{% extends "search-layout.html" %}
+
+{% block body %}
+ <div class="project-body">
+    <div class="right-section">
+        <div class="project-heading">
+            <div>
+                <!-- TODO: Filter entries -->
+                <h2>{{project.title}}</h2>
+                <h4>{{ project.description}}</h4>
+                <div class="project-btns">
+                    <a href="{{ url_for('add_entry', project_id=project.id) }}"class="black-btn">Add Entry</a>
+                    {% if owner %}
+                    <form
+                        method="post"
+                        action="{{ url_for('delete_project', project_id=project.id) }}"
+                        onsubmit="return confirm('Delete this project permanently?');"
+                    >
+                        <button type="submit" class="delete-btn">
+                            Delete Project
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+
+           <div class="pin-container">
+                <form method="post"
+                    action="{{ url_for('pin_project', project_id=project.id) }}"
+                    onsubmit="return confirm('{{ 'Unpin this project?' if project.pinned else 'Pin this project?' }}')">
+
+                    <button
+                        type="submit"
+                        class="pin-btn {% if project.pinned %}pinned{% endif %}"
+                        aria-label="{{ 'Unpin project' if project.pinned else 'Pin project' }}">
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+        <div class="notes-section" id="notes-container">
+            {% for e in entries %}
+                {% if e.type == 'note' %}
+                    <div class="entry" data-type="note">
+                        <div class="entry-header">
+                            <div>
+                                <p class="note-title">{{ e.title }}</p>
+                            </div>
+                            <div class="entry-type documentation">
+                                <p>Documentation</p>
+                            </div>
+                        </div>
+
+                        <pre class="note-container">{{ e.body }}</pre>
+                        <div class="note-bottom">
+                            <div class="note-timestamp">
+                                <span>
+                                    {{ e.created_by_username  or "Me"}} •
+                                    {{ e.created_at }}
+                                </span>
+                                {% if e.last_updated and e.last_updated != e.created_at %}
+                                    <br>
+                                    <span class="edited-note">
+
+                                        Last edited {% if is_collab %} by  {{ e.last_edited_by_username }} {% endif %}
+                                        • {{ e.last_updated | timeago }}
+                                    </span>
+                                {% else %}
+                                    <br>
+                                    <span class="edited-note">
+                                        Last edited
+                                        • {{ e.last_updated | timeago }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                            <div class="note-btns">
+                                <a href="{{ url_for('view_note', project_id=project.id, note_id=e.id) }}">
+                                    View
+                                </a>
+                                <a href="{{ url_for('edit_entry', project_id=project.id, entry_type='note', entry_id=e.id) }}">
+                                    Edit
+                                </a>
+                                <a href="/workspace/{{ project.id }}/{{ e.type }}/{{ e.id }}/delete">
+                                    Delete
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+  {% elif e.type == 'code' %}
+    <div class="entry entry-code" data-type="code">
+
+        <!-- Header -->
+        <div class="entry-header">
+            <div class="entry-title-group">
+                <p class="note-title">{{ e.title }}</p>
+                <span class="lang-badge lang-{{ e.language|lower }}">
+                    {{ e.language }}
+                </span>
+            </div>
+
+            <div class="entry-type code-snippet">
+                Code Snippet
+            </div>
+        </div>
+
+        <!-- Code Block -->
+        <pre class="note-container"><code>{{ e.code }}</code></pre>
+
+        <!-- Footer -->
+        <div class="note-bottom">
+            <div class="note-timestamp">
+                                <span>
+                                    {{ e.created_by_username  or "Me"}} •
+                                    {{ e.created_at }}
+                                </span>
+                                {% if e.last_updated and e.last_updated != e.created_at %}
+                                    <br>
+                                    <span class="edited-note">
+
+                                        Last edited {% if is_collab %} by  {{ e.last_edited_by_username }} {% endif %}
+                                        • {{ e.last_updated | timeago }}
+                                    </span>
+                                {% else %}
+                                    <br>
+                                    <span class="edited-note">
+                                        Last edited
+                                        • {{ e.last_updated | timeago }}
+                                    </span>
+                                {% endif %}
+                            </div>
+
+            <div class="note-btns">
+                <a href="{{ url_for('view_code', project_id=project.id, code_id=e.id)}}">
+                    View
+                </a>
+
+                <a href="{{ url_for('edit_entry',
+                            project_id=project.id,
+                            entry_type='code',
+                            entry_id=e.id) }}">
+                    Edit
+                </a>
+
+                <a href="/workspace/{{ project.id }}/{{ e.type }}/{{ e.id }}/delete"
+                class="danger">
+                    Delete
+                </a>
+            </div>
+        </div>
+
+    </div>
+  {% elif e.type == 'error' %}
+    <div class="entry" data-type="error">
+        <div class="entry-header">
+            <div>
+                <p class="note-title">{{ e.title }}</p>
+
+                    {% if e.is_resolved%}
+                        <span class="error-badge resolved">Resolved</span>
+                    {% else %}
+                        <span class="error-badge unresolved">Unresolved</span>
+                    {% endif %}
+            </div>
+            <div class="entry-type error-log">
+                <p>Error Log</p>
+            </div>
+        </div>
+        <!-- Content -->
+         <pre class="note-container">{{ e.cause }}</pre>
+        <!-- Buttons -->
+         <div class="note-bottom">
+            <div class="note-timestamp">
+                                <span>
+                                    {{ e.created_by_username  or "Me"}} •
+                                    {{ e.created_at }}
+                                </span>
+                                {% if e.last_updated and e.last_updated != e.created_at %}
+                                    <br>
+                                    <span class="edited-note">
+
+                                        Last edited {% if is_collab %} by  {{ e.last_edited_by_username }} {% endif %}
+                                        • {{ e.last_updated | timeago }}
+                                    </span>
+                                {% else %}
+                                    <br>
+                                    <span class="edited-note">
+                                        Last edited
+                                        • {{ e.last_updated | timeago }}
+                                    </span>
+                                {% endif %}
+                            </div>
+
+            <div class="note-btns">
+                <a href="{{url_for('view_error', project_id=project.id, error_id=e.id)}}">
+                    View
+                </a>
+
+                <a href="{{ url_for('edit_entry',
+                        project_id=project.id,
+                        entry_type='error',
+                        entry_id=e.id) }}">
+                    Edit
+                </a>
+
+                <a href="/workspace/{{ project.id }}/{{ e.type }}/{{ e.id }}/delete"
+                class="danger">
+                    Delete
+                </a>
+            </div>
+        </div>
+    </div>
+
+  {% endif %}
+{% endfor %}
+        </div>
+
+
+    </div>
+
+    <div class="left-section">
+        <h4>Filter</h4>
+        <div class="black-divider"></div>
+
+        <div class="entry-filter">
+            <button class="filter-btn active" data-type="all">
+                All
+            </button>
+
+            <button class="filter-btn note" data-type="note">
+                Notes
+            </button>
+
+            <button class="filter-btn code" data-type="code">
+                Code
+            </button>
+
+            <button class="filter-btn error" data-type="error">
+                Errors
+            </button>
+        </div>
+
+
+        <h4>Quick Search</h4>
+        <div class="black-divider"></div>
+        <input type="search" id="note-search" class="input-fields" placeholder="Search note...">
+
+        {% if is_collab %}
+            <h4>Members</h4>
+            <div class="black-divider"></div>
+
+            <div class="members-panel">
+                {% if collaborators|length == 0 %}
+                    <p class="empty-text">No collaborators yet.</p>
+                {% endif %}
+                <!-- members list -->
+                <div class="members-list">
+                    {% for member in collaborators %}
+                        <div class="member-item">
+                            <span class="member-avatar">
+                                {{ member.username[0]|upper }}
+                            </span>
+                            <span class="member-name">{{ member.username }}</span>
+
+                            {% if member.role == "owner" %}
+                                <span class="member-role">Owner</span>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- add member (owner only) -->
+                {% if is_owner %}
+                <div class="add-member-box">
+                    <input
+                        class="input-fields member-input"
+                        type="text"
+                        id="member-search"
+                        placeholder="Add member..."
+                        autocomplete="off"
+                    >
+
+                    <div id="user-suggestions" class="suggestions hidden"></div>
+
+                    <form id="add-member-form" method="post"
+                        action="{{ url_for('add_collaborator', project_id=project.id) }}">
+                        <input type="hidden" name="user_id" id="selected-user-id">
+                    </form>
+                </div>
+                {% endif %}
+
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- JS for autocomplete -->
+<script>
+    // Filtier Entries
+document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn")
+            .forEach(b => b.classList.remove("active"));
+
+        btn.classList.add("active");
+        const type = btn.dataset.type;
+
+        document.querySelectorAll(".entry").forEach(entry => {
+            const entryType = entry.dataset.type;
+            if(type === "all" || entryType === type){
+                entry.classList.remove("hidden");
+            }else{
+                entry.classList.add("hidden")
+            }
+        });
+    });
+});
+// Search Entries
+const searchInput = document.getElementById("note-search");
+
+searchInput.addEventListener("input", () => {
+    const query = searchInput.value.toLowerCase();
+
+    document.querySelectorAll(".entry").forEach(entry => {
+        const title = entry.querySelector(".note-title")?.textContent.toLowerCase() || "";
+        const content = entry.querySelector(".note-container")?.textContent.toLowerCase() || "";
+        // Show entry if title or content includes the search query
+        if (title.includes(query) || content.includes(query)) {
+            entry.classList.remove("hidden");
+        } else {
+            entry.classList.add("hidden");
+        }
+    });
+
+    // Reset filter buttons if needed
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    document.querySelector(".filter-btn[data-type='all']").classList.add("active");
+});
+
+const input = document.getElementById("member-search");
+if (input) {
+    const suggestions = document.getElementById("user-suggestions");
+    const userIdField = document.getElementById("selected-user-id");
+    const form = document.getElementById("add-member-form");
+
+    let timeout = null;
+
+    const USER_SEARCH_URL = "{{ url_for('search_users') }}";
+
+    input.addEventListener("input", () => {
+        clearTimeout(timeout);
+        const query = input.value.trim();
+        if (query.length < 2) {
+            suggestions.innerHTML = "";
+            suggestions.classList.add("hidden");
+            return;
+        }
+
+        timeout = setTimeout(() => {
+            fetch(`${USER_SEARCH_URL}?q=${encodeURIComponent(query)}`)
+                .then(res => res.json())
+                .then(users => {
+                    suggestions.innerHTML = "";
+                    suggestions.classList.remove("hidden");
+                    users.forEach(user => {
+                        const div = document.createElement("div");
+                        div.className = "suggestion-item";
+                        div.textContent = user.username;
+                        div.onclick = () => {
+                            userIdField.value = user.id;
+                            input.value = "";
+                            suggestions.classList.add("hidden");
+                            form.submit();
+                        };
+                        suggestions.appendChild(div);
+                    });
+                });
+        }, 250);
+    });
+}
+
+</script>
+{% endblock %}

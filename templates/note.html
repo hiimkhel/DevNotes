@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block body %}
+    <div class="note-page">
+        <div class="note-border">
+             <div class="note-heading">
+                    <div class="heading-box"></div>
+                    <div class="note-title">{{ note.title }}</div>
+                    <div class="heading-box"></div>
+                </div>
+                <form method="post" class="notes-area">
+                    <textarea name="content" placeholder="Write your thoughts here...">{{ note.contents or ""}}</textarea>
+                    <button type="submit" class="add-btn save-note-btn">Save Note</button>
+                </form>
+        </div>
+    </div>
+{% endblock %}

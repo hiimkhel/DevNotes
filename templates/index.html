@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block body %}
+    <div class="dashboard">
+        <div class="search-box">
+            <img src="../static/search.png">
+            <p>Search...</p>
+        </div>
+        <div class="projects-col">
+            <div class="col">
+                <p class="dashboard-headers">Recent Projects</p>
+                <div class="recent-projects">
+                    {% for project in projects %}
+                        {% if not projects %}
+                            <p class="empty-text">No projects yet</p>
+                        {% endif %}
+                        <a class="project-dashboard" href="{% if project.is_collaborative %}/collaboration/{{ project.id }}{% else %}/workspace/{{ project.id }}{% endif %}">
+                            <img src="../static/project.png">
+                            <p class="project-title">{{ project.title }}</p>
+                            <div class="project-title-full">{{ project.title }}</div>
+                        </a>
+                        {% else %}
+                            {% if not projects %}
+                                <p class="empty-text-index">No projects yet</p>
+                            {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+
+            <div class="col">
+                <p class="dashboard-headers">Pinned Projects</p>
+                <div class="pinned-projects">
+
+                    {% for project in projects %}
+                        {% if project.pinned %}
+                            <a class="project-dashboard"
+                            href="{% if project.is_collaborative %}/collaboration/{{ project.id }}{% else %}/workspace/{{ project.id }}{% endif %}">
+                                <img src="../static/project.png">
+                                <p class="project-title">{{ project.title }}</p>
+                                <div class="project-title-full">{{ project.title }}</div>
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block body %}
+ <div class="add-note-page">
+    <div class="add-note-body">
+        <h2>Add Note</h2>
+        <form action="{{url_for('add_note', project_id=project['id'])}}" method="post">
+            <label for="title">Note Title: </label>
+            <input autocomplete="off" autofocus name="title" placeholder="Note title" type="text">
+            <br>
+            <button type="submit" class="add-btn add-note-btn">Add Note</button>
+        </form>
+    </div>
+ </div>
+{% endblock %}
