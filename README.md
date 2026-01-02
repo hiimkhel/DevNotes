@@ -82,7 +82,7 @@ Each project can contain three different types of entries:
 The database consists of multiple related tables, including:
 - `users` – Stores user authentication data
 - `projects` – Stores project information
-- `project_members` – Manages collaboration and permissions
+- `project_collaborators` – Manages collaboration and permissions
 - `entries` – Stores notes, code snippets, and error logs
 
 Relationships are implemented using foreign keys to ensure data integrity between users, projects, and entries.
